@@ -5,7 +5,10 @@
     <meta name="referrer" content="no-referrer">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#0b0b0e">
-    <title>Mrshop20 Premium Shop</title>
+    <title>Liberty Express</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         * {
@@ -13,11 +16,14 @@
             padding: 0;
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             -webkit-user-select: none;
             -moz-user-select: none;
             -ms-user-select: none;
             user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-user-drag: none;
+            touch-action: manipulation;
         }
 
         input, textarea, select {
@@ -26,690 +32,985 @@
         }
 
         :root {
-            --bg-dark: #0b0b0e;
-            --bg-card: #16161e;
-            --primary-neon: #00ff66;
-            --secondary-neon: #00e5ff;
-            --accent-purple: #9d4edd;
-            --text-main: #ffffff;
-            --text-hint: #8e8e93;
-            --danger: #ff3b30;
-            --warning: #ffcc00;
-            --success: #00ff66;
+            color-scheme: dark;
+            --bg: #08090a;
+            --bg-2: #0d0f12;
+            --card: #111317;
+            --card-2: #171a1f;
+            --line: rgba(255, 255, 255, 0.08);
+            --line-2: rgba(255, 255, 255, 0.16);
+            --acid: #c8ff2e;
+            --acid-dim: #a4dc00;
+            --chrome-hi: #f6f9fc;
+            --chrome-mid: #b3bbc5;
+            --chrome-lo: #6b747f;
+            --text: #f2f4f6;
+            --muted: #868d97;
+            --danger: #ff4d3d;
+            --warning: #ffc53d;
+            --success: #c8ff2e;
+            --bg-dark: #08090a;
+            --bg-card: #111317;
+            --primary-neon: #c8ff2e;
+            --secondary-neon: #d9e3ee;
+            --accent-purple: #9d7bff;
+            --text-main: #f2f4f6;
+            --text-hint: #868d97;
         }
 
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            background-color: var(--bg);
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
+            background-size: 44px 44px;
+            background-attachment: fixed;
+            color: var(--text);
             min-height: 100vh;
+            min-height: 100dvh;
             padding-bottom: 120px;
             overflow-x: hidden;
             -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            font-feature-settings: "tnum" 1;
         }
 
+        /* ============ HEADER ============ */
+
         .brand-header {
-            padding: 20px;
+            position: relative;
+            padding: 26px 18px 22px;
             text-align: center;
-            background: linear-gradient(180deg, rgba(157, 78, 221, 0.2) 0%, transparent 100%);
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid var(--line);
+            background:
+                radial-gradient(120% 90% at 50% -20%, rgba(200, 255, 46, 0.16) 0%, transparent 62%),
+                linear-gradient(180deg, #0b0d10 0%, #08090a 100%);
+            overflow: hidden;
+        }
+
+        .brand-header::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--acid), transparent);
+            opacity: 0.55;
         }
 
         .main-logo-container {
-            width: 85px;
-            height: 85px;
-            margin: 0 auto 12px;
+            position: relative;
+            width: 86px;
+            height: 86px;
+            margin: 0 auto 16px;
             border-radius: 50%;
-            padding: 2px;
-            background: linear-gradient(135deg, var(--primary-neon), var(--secondary-neon));
-            box-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
             overflow: hidden;
             cursor: pointer;
-            transition: transform 0.2s ease;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
 
-        .main-logo-container:active { transform: scale(0.95); }
-        .main-logo-container img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+        .main-logo-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            box-shadow: inset 0 0 0 5px var(--bg);
+        }
+
+        .main-logo-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+            background: linear-gradient(150deg, var(--chrome-hi), var(--chrome-lo) 45%, var(--acid) 100%);
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+        }
+
+        .main-logo-container:active {
+            transform: scale(0.94) rotate(-1.5deg);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
+        }
+
+        .main-logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+            transform: scale(1.03);
+            filter: contrast(1.05) saturate(1.05);
+        }
 
         .brand-header h1 {
-            font-size: 28px;
-            font-weight: 800;
-            letter-spacing: -1px;
-            background: linear-gradient(135deg, var(--primary-neon), var(--secondary-neon));
+            font-family: 'Anton', 'Arial Narrow', sans-serif;
+            font-size: 42px;
+            line-height: 0.92;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            background: linear-gradient(178deg, #ffffff 0%, #e3e9f0 32%, #8e97a2 51%, #fbfdff 68%, #aab3bd 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.55)) drop-shadow(0 0 22px rgba(200, 255, 46, 0.22));
         }
+
+        #txt-header-sub {
+            margin-top: 9px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* ============ TOP BAR ============ */
 
         .top-controls-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 15px;
-            background: rgba(0,0,0,0.3);
+            gap: 10px;
+            padding: 9px 14px;
+            background: rgba(8, 9, 10, 0.86);
             position: sticky;
             top: 0;
             z-index: 1000;
-            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(14px) saturate(1.4);
+            backdrop-filter: blur(14px) saturate(1.4);
+            border-bottom: 1px solid var(--line);
         }
 
         .currency-select {
-            background: #1c1c24;
-            color: var(--primary-neon);
-            border: 1px solid #3a3a44;
-            border-radius: 8px;
-            padding: 8px 12px;
-            font-size: 13px;
-            font-weight: bold;
+            background-color: var(--card-2);
+            color: var(--acid);
+            border: 1px solid var(--line-2);
+            border-radius: 4px;
+            padding: 7px 8px 7px 10px;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
             outline: none;
             cursor: pointer;
         }
 
-        .lang-selector { display: flex; gap: 5px; }
+        .lang-selector {
+            display: flex;
+            gap: 2px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 2px;
+        }
+
         .lang-btn {
-            background: #1c1c24;
-            border: 1px solid #3a3a44;
-            border-radius: 6px;
-            padding: 6px 10px;
-            font-size: 11px;
+            background: none;
+            border: none;
+            border-radius: 3px;
+            padding: 6px 7px;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
             cursor: pointer;
-            color: white;
-            font-weight: bold;
-            transition: all 0.2s ease;
+            color: var(--muted);
+            transition: color 0.15s ease, background 0.15s ease;
         }
+
         .lang-btn.active {
-            border-color: var(--primary-neon);
-            background: rgba(0,255,102,0.15);
-            color: var(--primary-neon);
+            background: var(--acid);
+            color: #06070a;
         }
+
+        /* ============ BANNERS ============ */
 
         .promo-banner {
-            background: linear-gradient(90deg, #9d4edd, #ff007f);
-            margin: 15px;
-            padding: 15px;
-            border-radius: 12px;
-            font-weight: 700;
+            position: relative;
+            margin: 14px;
+            padding: 13px 16px;
+            background: var(--acid);
+            color: #06070a;
+            font-weight: 800;
+            font-size: 12.5px;
+            letter-spacing: 0.4px;
             text-align: center;
-            font-size: 14px;
-            box-shadow: 0 4px 15px rgba(157, 78, 221, 0.3);
-            animation: pulse 2s infinite;
+            border-radius: 3px;
+            clip-path: polygon(0 0, 100% 0, 100% 72%, 96% 100%, 0 100%);
+            overflow: hidden;
+            box-shadow: 0 6px 22px rgba(200, 255, 46, 0.16);
         }
 
-        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.9; } }
-        
+        .promo-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.75) 48%, transparent 58%);
+            transform: translateX(-120%);
+            animation: sweep 4.5s ease-in-out infinite;
+        }
+
+        @keyframes sweep {
+            0%, 55% { transform: translateX(-120%); }
+            100% { transform: translateX(120%); }
+        }
+
         .gift-banner {
-            background: rgba(0, 229, 255, 0.1);
-            border: 1px solid var(--secondary-neon);
-            margin: 0 15px 15px 15px;
-            padding: 12px;
-            border-radius: 12px;
             display: flex;
             align-items: center;
             gap: 12px;
+            margin: 0 14px 14px;
+            padding: 11px 12px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--acid);
+            border-radius: 3px;
         }
 
         .gift-thumb {
-            width: 60px;
-            height: 60px;
+            width: 54px;
+            height: 54px;
             object-fit: cover;
-            border-radius: 8px;
-            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 2px;
+            border: 1px solid var(--line-2);
             cursor: pointer;
-            background: #222;
+            background: #1b1e23;
+            flex-shrink: 0;
         }
+
+        #gift-title {
+            color: var(--acid) !important;
+            font-size: 11px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 4px !important;
+        }
+
+        #gift-desc {
+            font-size: 12px !important;
+            line-height: 1.45;
+            color: var(--muted) !important;
+        }
+
+        /* ============ CATEGORIES ============ */
 
         .categories-scroller {
             position: sticky;
-            top: 60px;
+            top: 47px;
             z-index: 100;
-            background: rgba(11, 11, 14, 0.98);
-            backdrop-filter: blur(10px);
-            padding: 15px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            background: rgba(8, 9, 10, 0.96);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            padding: 11px 0;
+            border-bottom: 1px solid var(--line);
         }
 
         .categories-list {
             display: flex;
             overflow-x: auto;
-            padding: 0 15px;
-            gap: 10px;
+            padding: 0 60px 0 14px;
+            mask-image: linear-gradient(90deg, #000 0, #000 92%, transparent 100%);
+            -webkit-mask-image: linear-gradient(90deg, #000 0, #000 92%, transparent 100%);
+            gap: 7px;
             scrollbar-width: none;
         }
+
         .categories-list::-webkit-scrollbar { display: none; }
 
         .cat-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             flex-shrink: 0;
-            padding: 12px 20px;
-            background: var(--bg-card);
-            border: 1px solid #2c2c35;
-            border-radius: 25px;
-            color: var(--text-main);
-            font-size: 14px;
+            padding: 8px 14px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            color: var(--text);
+            font-size: 12px;
             font-weight: 700;
+            letter-spacing: 0.3px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.15s ease;
             white-space: nowrap;
         }
 
-        .cat-card:active { transform: scale(0.95); }
-        .cat-card.active {
-            background: linear-gradient(135deg, var(--primary-neon), #00b344);
-            color: #000;
-            border-color: var(--primary-neon);
-            box-shadow: 0 4px 12px rgba(0, 255, 102, 0.25);
+        .cat-ico { display: flex; }
+        .cat-ico svg {
+            width: 15px;
+            height: 15px;
+            display: block;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
-        .app-view { display: none; padding: 15px; animation: fadeIn 0.3s ease; }
+        .cat-card:active { transform: scale(0.95); }
+
+        .cat-card.active {
+            background: var(--acid);
+            color: #06070a;
+            border-color: var(--acid);
+            box-shadow: 0 0 0 1px rgba(200, 255, 46, 0.4), 0 4px 16px rgba(200, 255, 46, 0.2);
+        }
+
+        /* ============ VIEWS ============ */
+
+        .app-view {
+            display: none;
+            padding: 14px;
+            animation: rise 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
         .app-view.active { display: block; }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
+
+        /* ============ GRID ============ */
 
         .products-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-top: 5px;
+            gap: 9px;
+            margin-top: 4px;
         }
 
         .product-card {
-            background: var(--bg-card);
-            border-radius: 20px;
+            position: relative;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 4px;
             overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.05);
             display: flex;
             flex-direction: column;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.16s ease, border-color 0.16s ease;
         }
 
         .product-card:active {
-            transform: scale(0.98);
-            box-shadow: 0 4px 20px rgba(0,255,102,0.1);
+            transform: scale(0.985);
+            border-color: rgba(200, 255, 46, 0.35);
+        }
+
+        /* bento rhythm — hero + every 6th spans full width */
+        .product-card:nth-child(6n+1) { grid-column: span 2; }
+
+        .product-card:last-child { grid-column: span 2; }
+
+        .product-media {
+            position: relative;
+            height: 128px;
+            overflow: hidden;
+            background: #1b1e23;
         }
 
         .product-img {
             width: 100%;
-            height: 140px;
+            height: 100%;
             object-fit: cover;
-            background: #222;
             cursor: pointer;
             display: block;
+            pointer-events: auto;
+            filter: blur(3.2px) saturate(1.1) contrast(1.05);
+            transform: scale(1.03);
         }
 
+        .product-card:nth-child(6n+1) .product-media { height: 198px; }
+
+        .product-card:nth-child(6n+1) .product-name { font-size: 19px; }
+
+        .product-card:nth-child(6n+1) .product-desc { height: auto; }
+
         .product-info {
-            padding: 12px;
+            padding: 11px;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
         }
 
         .product-name {
-            font-size: 14px;
-            font-weight: 700;
-            margin-bottom: 4px;
+            font-family: 'Anton', 'Arial Narrow', sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            margin-bottom: 3px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
         .product-desc {
-            font-size: 11px;
-            color: var(--text-hint);
-            height: 32px;
+            font-size: 10.5px;
+            color: var(--muted);
+            line-height: 1.4;
+            height: 29px;
             overflow: hidden;
-            line-height: 1.3;
-            margin-bottom: 10px;
+            margin-bottom: 9px;
+            letter-spacing: 0.2px;
         }
 
         .gram-selector-fluid {
             margin-top: auto;
-            background: #222;
-            border-radius: 12px;
+            background: var(--bg-2);
+            border: 1px solid var(--line);
+            border-radius: 3px;
             padding: 8px;
         }
 
         .gram-display {
             text-align: center;
+            font-size: 17px;
             font-weight: 800;
-            font-size: 18px;
-            color: var(--primary-neon);
-            margin-bottom: 8px;
-            text-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
+            letter-spacing: 0.5px;
+            color: var(--acid);
+            margin-bottom: 7px;
         }
 
         .gram-input-container {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            margin-bottom: 8px;
+            gap: 7px;
+            margin-bottom: 7px;
         }
 
         .gram-input {
-            width: 60px;
-            padding: 8px;
-            background: #333;
-            border: 1px solid #444;
-            border-radius: 8px;
-            color: var(--primary-neon);
+            width: 56px;
+            padding: 7px;
+            background: #0a0c0e;
+            border: 1px solid var(--line-2);
+            border-radius: 3px;
+            color: var(--text);
             font-size: 16px;
-            font-weight: bold;
+            font-weight: 800;
             text-align: center;
+            outline: none;
+            -moz-appearance: textfield;
         }
+
+        .gram-input::-webkit-outer-spin-button,
+        .gram-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+        .gram-input:focus { border-color: var(--acid); }
 
         .gram-btn-large {
-            width: 36px;
-            height: 36px;
-            background: linear-gradient(135deg, var(--primary-neon), #00b344);
-            border: none;
-            border-radius: 8px;
-            color: #000;
-            font-size: 20px;
-            font-weight: bold;
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            background: var(--card-2);
+            border: 1px solid var(--line-2);
+            border-radius: 3px;
+            color: var(--text);
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1;
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: all 0.12s ease;
         }
 
-        .gram-btn-large:active { transform: scale(0.95); }
+        .gram-btn-large:active {
+            background: var(--acid);
+            border-color: var(--acid);
+            color: #06070a;
+            transform: scale(0.94);
+        }
 
         .gram-quick-buttons {
             display: flex;
-            gap: 4px;
+            gap: 3px;
             justify-content: center;
             flex-wrap: wrap;
         }
 
         .gram-quick-btn {
-            background: #333;
-            border: 1px solid #444;
-            color: white;
-            border-radius: 6px;
-            padding: 5px 10px;
-            font-size: 11px;
-            font-weight: 600;
+            background: none;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            border-radius: 2px;
+            padding: 5px 6px;
+            min-height: 26px;
+            font-size: 10.5px;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.15s ease;
-            min-width: 36px;
+            transition: all 0.12s ease;
+            min-width: 27px;
         }
 
-        .gram-quick-btn:active { transform: scale(0.95); }
+        .gram-quick-btn:active { transform: scale(0.94); }
+
         .gram-quick-btn.active {
-            background: var(--primary-neon);
-            color: #000;
-            border-color: var(--primary-neon);
-            box-shadow: 0 2px 8px rgba(0, 255, 102, 0.3);
+            background: var(--acid);
+            color: #06070a;
+            border-color: var(--acid);
         }
+
+        .price-tag {
+            margin-top: 9px;
+            padding: 6px 8px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-align: center;
+            color: var(--acid);
+            background: rgba(200, 255, 46, 0.07);
+            border: 1px dashed rgba(200, 255, 46, 0.32);
+            border-radius: 2px;
+        }
+
+        /* ============ INFO ============ */
 
         .info-section {
-            background: var(--bg-card);
-            padding: 20px;
-            border-radius: 18px;
-            border: 1px solid rgba(255,255,255,0.05);
-            margin-bottom: 15px;
+            position: relative;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 18px;
+            margin-bottom: 11px;
         }
 
         .info-section h3 {
-            color: var(--secondary-neon);
-            margin-bottom: 10px;
-            font-size: 18px;
+            font-family: 'Anton', 'Arial Narrow', sans-serif;
+            font-weight: 400;
+            font-size: 17px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: var(--chrome-hi);
+            margin-bottom: 9px;
         }
 
         .info-section p {
-            font-size: 14px;
-            color: #d1d1d6;
-            line-height: 1.6;
-            margin-bottom: 10px;
+            font-size: 13px;
+            line-height: 1.62;
+            color: #c3c9d1;
+            margin-bottom: 8px;
         }
 
         .alert-section {
-            border-left: 4px solid var(--danger);
-            background: rgba(255, 59, 48, 0.05);
+            border-left: 3px solid var(--danger);
+            background: linear-gradient(90deg, rgba(255, 77, 61, 0.09), var(--card) 55%);
+        }
+
+        .alert-section h3 { color: var(--danger) !important; }
+
+        .papers-hosted-img {
+            border: 1px solid var(--line);
+            border-radius: 3px;
         }
 
         .tg-link-btn {
             display: block;
             text-align: center;
-            background: linear-gradient(135deg, var(--primary-neon), var(--secondary-neon));
-            color: #000;
-            padding: 14px;
-            border-radius: 12px;
+            margin-top: 12px;
+            padding: 13px;
+            background: var(--acid);
+            color: #06070a;
             text-decoration: none;
-            font-weight: bold;
-            margin-top: 10px;
-            font-size: 15px;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 15px rgba(0, 255, 102, 0.3);
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            border-radius: 3px;
+            clip-path: polygon(0 0, 100% 0, 100% 70%, 97% 100%, 0 100%);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            box-shadow: 0 6px 22px rgba(200, 255, 46, 0.16);
         }
 
         .tg-link-btn:active {
-            transform: scale(0.98);
-            box-shadow: 0 2px 8px rgba(0, 255, 102, 0.2);
+            transform: scale(0.985);
+            box-shadow: 0 2px 10px rgba(200, 255, 46, 0.12);
         }
+
+        /* ============ CHECKOUT ============ */
 
         .checkout-form {
-            background: var(--bg-card);
-            padding: 20px;
-            border-radius: 18px;
-            margin-top: 20px;
-            border: 1px solid #333;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 18px;
+            margin-top: 18px;
         }
 
-        .form-group {
-            margin-bottom: 15px;
-        }
+        .form-group { margin-bottom: 13px; }
 
         .form-group label {
             display: block;
-            font-size: 13px;
-            color: var(--text-hint);
-            margin-bottom: 6px;
-            font-weight: 600;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            color: var(--muted);
+            margin-bottom: 5px;
         }
 
         .form-group input, .form-group select {
             width: 100%;
-            padding: 14px;
-            background: #222;
-            border: 1px solid #444;
-            border-radius: 12px;
-            color: white;
-            font-size: 15px;
-            transition: all 0.2s;
+            padding: 12px;
+            background: #0a0c0e;
+            border: 1px solid var(--line-2);
+            border-radius: 3px;
+            color: var(--text);
+            font-size: 16px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
 
         .form-group input:focus, .form-group select:focus {
-            border-color: var(--primary-neon);
+            border-color: var(--acid);
             outline: none;
-            box-shadow: 0 0 0 3px rgba(0, 255, 102, 0.1);
+            box-shadow: 0 0 0 2px rgba(200, 255, 46, 0.12);
         }
 
         .inline-check-box {
-            background: #1c1c24;
-            border: 1px solid #333;
-            padding: 15px;
-            border-radius: 12px;
-            margin-bottom: 20px;
+            background: var(--bg-2);
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            padding: 14px;
+            margin-bottom: 16px;
         }
 
         .inline-check-box label {
             display: block;
-            font-size: 13px;
-            color: var(--primary-neon);
-            margin-bottom: 10px;
-            font-weight: bold;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 1.1px;
+            color: var(--acid);
+            margin-bottom: 9px;
         }
 
-        .inline-input-group {
-            display: flex;
-            gap: 10px;
-        }
+        .inline-input-group { display: flex; gap: 7px; }
 
         .inline-input-group input {
             flex: 1;
-            padding: 12px;
-            background: #222;
-            border: 1px solid #444;
-            border-radius: 10px;
-            color: white;
-            font-size: 15px;
+            padding: 11px;
+            background: #0a0c0e;
+            border: 1px solid var(--line-2);
+            border-radius: 3px;
+            color: var(--text);
+            font-size: 16px;
         }
 
         .inline-input-group button {
-            padding: 12px 20px;
-            background: rgba(0,255,102,0.1);
-            color: var(--primary-neon);
-            border: 1px solid var(--primary-neon);
-            border-radius: 10px;
-            font-weight: bold;
+            padding: 11px 16px;
+            background: none;
+            color: var(--acid);
+            border: 1px solid var(--acid);
+            border-radius: 3px;
+            font-weight: 800;
+            font-size: 11.5px;
+            letter-spacing: 1px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.15s ease;
         }
 
         .inline-input-group button:active {
             transform: scale(0.95);
-            background: rgba(0,255,102,0.2);
+            background: rgba(200, 255, 46, 0.14);
         }
 
         .inline-status {
             display: none;
-            margin-top: 12px;
-            font-size: 13px;
+            margin-top: 11px;
+            padding: 11px;
+            font-size: 12.5px;
             line-height: 1.5;
-            padding: 12px;
-            border-radius: 10px;
-            animation: slideDown 0.3s ease;
+            border-radius: 3px;
+            animation: rise 0.25s ease;
         }
 
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        /* ============ PAYMENTS ============ */
 
         .pay-option {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 15px;
-            background: #222;
-            border: 2px solid transparent;
-            border-radius: 12px;
-            margin-bottom: 10px;
+            gap: 10px;
+            padding: 13px;
+            background: var(--bg-2);
+            border: 1px solid var(--line);
+            border-left: 3px solid transparent;
+            border-radius: 3px;
+            margin-bottom: 8px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.15s ease;
         }
 
-        .pay-option:active { transform: scale(0.98); }
+        .pay-option:active { transform: scale(0.985); }
+
         .pay-option.active {
-            border-color: var(--secondary-neon);
-            background: rgba(0,229,255,0.05);
+            border-color: var(--line-2);
+            border-left-color: var(--acid);
+            background: rgba(200, 255, 46, 0.05);
         }
 
         .pay-option-content {
             display: flex;
             align-items: center;
             flex: 1;
+            min-width: 0;
         }
 
         .pay-logo {
-            width: 40px;
-            height: 40px;
-            margin-right: 12px;
-            border-radius: 8px;
+            width: 38px;
+            height: 38px;
+            margin-right: 11px;
+            border-radius: 3px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
-            font-weight: bold;
+            font-size: 15px;
+            font-weight: 800;
             flex-shrink: 0;
             overflow: hidden;
         }
 
         .pay-badge {
-            font-size: 10px;
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-weight: 700;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 4px 7px;
+            border-radius: 2px;
+            flex-shrink: 0;
         }
 
-        .badge-crypto { background: #f0a500; color: #000; }
-        .badge-card { background: #0052ff; color: #fff; }
-        .badge-off { background: #555; color: #aaa; }
+        .badge-crypto { background: var(--acid); color: #06070a; }
+        .badge-card { background: var(--chrome-hi); color: #06070a; }
+        .badge-off { background: #2a2e34; color: var(--muted); }
 
-        .review-card {
-            background: var(--bg-card);
-            padding: 18px;
-            border-radius: 16px;
-            margin-bottom: 12px;
-            border-left: 4px solid var(--accent-purple);
-            transition: transform 0.2s ease;
+        /* ============ CARD GATEWAY ============ */
+
+        .card-gateway-form {
+            display: none;
+            margin-top: 12px;
+            padding: 16px;
+            background: linear-gradient(160deg, #101216 0%, #0a0c0e 100%);
+            border: 1px solid var(--line-2);
+            border-radius: 4px;
+            animation: rise 0.25s ease;
         }
 
-        .review-card:active { transform: scale(0.98); }
+        .card-gateway-form.active { display: block; }
 
-        .review-stars {
-            color: var(--warning);
-            font-size: 16px;
-            margin-bottom: 8px;
-            letter-spacing: 2px;
-        }
-
-        .review-text {
-            font-size: 15px;
-            color: var(--text-main);
-            line-height: 1.5;
-            margin-bottom: 10px;
-        }
-
-        .review-user {
-            font-size: 13px;
-            color: var(--text-hint);
-            font-weight: 600;
-        }
-
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100vw;
-            background: rgba(22, 22, 30, 0.98);
-            backdrop-filter: blur(20px);
-            border-top: 1px solid rgba(255,255,255,0.08);
+        .card-header {
             display: flex;
-            justify-content: space-around;
-            padding: 12px 0;
-            z-index: 999;
-            padding-bottom: env(safe-area-inset-bottom, 12px);
-        }
-
-        .nav-tab {
-            background: none;
-            border: none;
-            color: var(--text-hint);
-            display: flex;
-            flex-direction: column;
             align-items: center;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            position: relative;
-            width: 25%;
-            transition: all 0.2s ease;
-            padding: 5px;
+            gap: 12px;
+            padding-bottom: 13px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--line);
         }
 
-        .nav-tab:active { transform: scale(0.9); }
-        .nav-tab .icon {
-            font-size: 24px;
-            margin-bottom: 4px;
-            transition: transform 0.2s;
-        }
+        .card-brands { display: flex; gap: 6px; }
 
-        .nav-tab.active { color: var(--primary-neon); }
-        .nav-tab.active .icon { transform: scale(1.1); filter: drop-shadow(0 0 8px rgba(0,255,102,0.5)); }
-
-        .badge-cart-count {
-            position: absolute;
-            top: -5px;
-            right: 15px;
-            background: var(--danger);
-            color: white;
-            border-radius: 50%;
-            width: 20px;
-            height: 20px;
-            font-size: 11px;
+        .card-brand-icon {
+            width: 44px;
+            height: 28px;
             display: flex;
             align-items: center;
             justify-content: center;
-            animation: popIn 0.3s ease;
-            font-weight: bold;
-        }
-
-        @keyframes popIn {
-            0% { transform: scale(0); }
-            80% { transform: scale(1.2); }
-            100% { transform: scale(1); }
-        }
-
-        .cart-summary-floating {
-            background: linear-gradient(135deg, var(--primary-neon), #00b344);
-            color: #000;
+            font-size: 9px;
             font-weight: 800;
-            padding: 16px;
-            text-align: center;
-            border-radius: 14px;
-            margin-top: 20px;
-            cursor: pointer;
-            font-size: 16px;
-            width: 100%;
-            border: none;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 20px rgba(0, 255, 102, 0.4);
+            letter-spacing: 0.5px;
+            border-radius: 2px;
+            background: #fff;
+            color: #06070a;
+        }
+
+        .card-brand-icon.visa { background: linear-gradient(135deg, #1a1f71, #005ce6); color: #fff; }
+        .card-brand-icon.mastercard { background: linear-gradient(135deg, #eb001b, #f79e1b); color: #fff; }
+        .card-brand-icon.amex { background: linear-gradient(135deg, #002663, #008cc9); color: #fff; }
+
+        .card-input-group { margin-bottom: 12px; }
+
+        .card-input-group label {
+            display: block;
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
             text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        .card-input {
+            width: 100%;
+            padding: 12px;
+            background: #06070a;
+            border: 1px solid var(--line-2);
+            border-radius: 3px;
+            color: var(--text);
+            font-size: 16px;
+            font-family: 'Inter Tight', monospace;
+            letter-spacing: 1.2px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .card-input:focus {
+            border-color: var(--acid);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(200, 255, 46, 0.12);
+        }
+
+        .card-input.visa-detected { border-color: #005ce6; }
+        .card-input.mastercard-detected { border-color: #eb001b; }
+        .card-input.amex-detected { border-color: #008cc9; }
+
+        .card-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+        }
+
+        .card-security-info {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 12px;
+            padding: 10px;
+            background: rgba(200, 255, 46, 0.05);
+            border: 1px solid rgba(200, 255, 46, 0.18);
+            border-radius: 3px;
+        }
+
+        .card-security-info span {
+            font-size: 11px;
+            line-height: 1.45;
+            color: var(--muted);
+        }
+
+        .card-pay-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: 100%;
+            margin-top: 16px;
+            padding: 15px;
+            background: var(--acid);
+            border: none;
+            border-radius: 3px;
+            color: #06070a;
+            font-weight: 800;
+            font-size: 14px;
             letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            clip-path: polygon(0 0, 100% 0, 100% 72%, 97% 100%, 0 100%);
         }
 
-        .cart-summary-floating:active {
-            transform: scale(0.98);
-            box-shadow: 0 2px 10px rgba(0, 255, 102, 0.3);
-        }
+        .card-pay-btn:active { transform: scale(0.985); }
 
-        .cart-summary-floating:disabled {
-            background: #444;
-            color: #888;
-            box-shadow: none;
+        .card-pay-btn:disabled {
+            background: #2a2e34;
+            color: var(--muted);
             cursor: not-allowed;
         }
 
-        .cart-item {
-            background: var(--bg-card);
-            padding: 15px;
-            border-radius: 12px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border: 1px solid #2c2c35;
-            transition: all 0.2s ease;
-        }
-
-        .cart-item:active { transform: scale(0.98); }
-
-        .cart-qty-btn {
-            background: #333;
-            border: none;
-            font-weight: bold;
-            cursor: pointer;
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
+        .secure-badge {
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.15s;
-            font-size: 16px;
+            gap: 7px;
+            margin-top: 12px;
+            font-size: 10px;
+            letter-spacing: 0.4px;
+            color: var(--muted);
         }
 
-        .cart-qty-btn:active {
-            background: #444;
-            transform: scale(0.9);
+        /* ============ OVERLAYS ============ */
+
+        .gateway-maintenance-overlay {
+            position: fixed;
+            inset: 0;
+            height: 100dvh;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.94);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+            z-index: 100005;
         }
+
+        .gateway-maintenance-overlay.show {
+            display: flex;
+            animation: rise 0.25s ease;
+        }
+
+        .gateway-maintenance-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 28px;
+            text-align: center;
+            background: var(--card);
+            border: 1px solid var(--line-2);
+            border-top: 3px solid var(--warning);
+            border-radius: 4px;
+            box-shadow: 0 18px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .sending-overlay {
+            position: fixed;
+            inset: 0;
+            height: 100dvh;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 18px;
+            background: rgba(0, 0, 0, 0.86);
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
+            z-index: 100002;
+        }
+
+        .sending-overlay.show { display: flex; }
+
+        .sending-spinner {
+            width: 52px;
+            height: 52px;
+            border: 3px solid rgba(200, 255, 46, 0.22);
+            border-top-color: var(--acid);
+            border-radius: 50%;
+            animation: spin 0.85s linear infinite;
+        }
+
+        .sending-text {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--acid);
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
 
         .lightbox-modal {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(0, 0, 0, 0.95);
-            z-index: 100000;
+            inset: 0;
+            height: 100dvh;
             display: flex;
             align-items: center;
             justify-content: center;
+            background: rgba(0, 0, 0, 0.96);
+            z-index: 100000;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.25s ease;
         }
 
         .lightbox-modal.active {
@@ -717,516 +1018,470 @@
             pointer-events: auto;
         }
 
-        .lightbox-content {
+        .lightbox-frame {
             max-width: 90%;
             max-height: 80%;
-            border-radius: 12px;
-            box-shadow: 0 0 30px rgba(255,255,255,0.1);
-            transform: scale(0.9);
-            transition: transform 0.3s ease;
+            overflow: hidden;
+            border-radius: 3px;
+            border: 1px solid var(--line-2);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+            transform: scale(0.92);
+            transition: transform 0.25s ease;
         }
 
-        .lightbox-modal.active .lightbox-content { transform: scale(1); }
+        .lightbox-modal.active .lightbox-frame { transform: scale(1); }
+
+        .lightbox-content {
+            display: block;
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            filter: blur(7px) saturate(1.06) contrast(1.03);
+            transform: scale(1.06);
+        }
 
         .lightbox-close {
             position: absolute;
-            top: 20px;
-            right: 20px;
-            font-size: 36px;
-            color: white;
-            cursor: pointer;
-            font-weight: bold;
-            width: 50px;
-            height: 50px;
+            top: 18px;
+            right: 18px;
+            width: 46px;
+            height: 46px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.1);
-            transition: all 0.2s;
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--line-2);
+            border-radius: 3px;
+            cursor: pointer;
         }
 
-        .lightbox-close:active {
-            background: rgba(255,255,255,0.2);
-            transform: scale(0.9);
-        }
+        .lightbox-close:active { background: rgba(255, 255, 255, 0.18); }
 
-        .success-message {
-            background: linear-gradient(135deg, rgba(0, 255, 102, 0.15), rgba(0, 229, 255, 0.1));
-            border: 2px solid var(--primary-neon);
-            color: var(--primary-neon);
-            padding: 20px;
-            border-radius: 16px;
-            text-align: center;
-            margin-bottom: 20px;
-            display: none;
-            animation: slideDown 0.4s ease;
-        }
-
-        .success-message h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
-            color: var(--primary-neon);
-        }
+        /* ============ FEEDBACK ============ */
 
         .toast-notification {
             position: fixed;
-            top: 20px;
+            top: 16px;
             left: 50%;
-            transform: translateX(-50%) translateY(-100px);
-            background: var(--primary-neon);
-            color: #000;
-            padding: 14px 28px;
-            border-radius: 30px;
-            font-weight: bold;
-            font-size: 15px;
-            z-index: 100001;
-            box-shadow: 0 4px 25px rgba(0,255,102,0.5);
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            pointer-events: none;
+            transform: translateX(-50%) translateY(-120px);
             max-width: 90%;
+            padding: 12px 24px;
+            background: var(--acid);
+            color: #06070a;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
             text-align: center;
+            border-radius: 3px;
+            box-shadow: 0 8px 30px rgba(200, 255, 46, 0.3);
+            z-index: 100001;
+            pointer-events: none;
+            transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
         }
 
         .toast-notification.show { transform: translateX(-50%) translateY(0); }
 
-        .floating-contact {
-            position: fixed;
-            bottom: 100px;
-            right: 15px;
-            z-index: 998;
-            background: linear-gradient(135deg, var(--primary-neon), var(--secondary-neon));
-            color: #000;
-            border: none;
-            border-radius: 50px;
-            padding: 14px 22px;
-            font-weight: bold;
-            font-size: 14px;
-            cursor: pointer;
-            box-shadow: 0 4px 25px rgba(0, 255, 102, 0.5);
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .floating-contact:active {
-            transform: scale(0.95);
-            box-shadow: 0 2px 15px rgba(0, 255, 102, 0.4);
-        }
-
-        .new-order-btn {
-            background: var(--primary-neon);
-            color: #000;
-            border: none;
-            padding: 14px 28px;
-            border-radius: 10px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 15px;
-            font-size: 15px;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .new-order-btn.secondary {
-            background: transparent;
-            border: 2px solid var(--primary-neon);
-            color: var(--primary-neon);
-        }
-
-        .new-order-btn:active {
-            transform: scale(0.95);
-            opacity: 0.9;
-        }
-
-        .price-tag {
-            font-size: 15px;
-            font-weight: bold;
-            color: var(--primary-neon);
-            margin-top: 10px;
+        .success-message {
+            display: none;
+            margin-bottom: 18px;
+            padding: 18px;
             text-align: center;
-            padding: 8px;
-            background: rgba(0, 255, 102, 0.05);
-            border-radius: 8px;
+            background: rgba(200, 255, 46, 0.07);
+            border: 1px solid var(--acid);
+            border-radius: 4px;
+            animation: rise 0.3s ease;
         }
 
-        .spinner {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 3px solid rgba(0,0,0,0.3);
-            border-radius: 50%;
-            border-top-color: #000;
-            animation: spin 1s ease-in-out infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        @media (max-width: 380px) {
-            .products-grid { grid-template-columns: 1fr; }
-            .gram-quick-btn { padding: 4px 8px; font-size: 10px; }
-        }
-
-        .reviews-header { margin-bottom: 25px; }
-        .reviews-header h2 {
+        .success-message h3 {
+            font-size: 17px;
+            color: var(--acid);
             margin-bottom: 8px;
-            font-size: 24px;
-        }
-        .reviews-header p {
-            font-size: 14px;
-            color: var(--text-hint);
-            margin-bottom: 15px;
-        }
-
-        .discount-row {
-            background: rgba(0, 255, 102, 0.08);
-            border: 1px dashed var(--primary-neon);
-            padding: 12px;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .discount-row span {
-            color: var(--primary-neon);
-            font-weight: bold;
-        }
-
-        .shipping-row {
-            border: 1px solid #444;
-            padding: 12px;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .shipping-row .free {
-            color: var(--primary-neon);
-            font-weight: bold;
-        }
-
-        .gift-row {
-            background: rgba(0, 229, 255, 0.08);
-            border: 1px dashed var(--secondary-neon);
-            padding: 12px;
-            border-radius: 10px;
-            margin-top: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--secondary-neon);
-            font-size: 13px;
-        }
-
-        .total-row {
-            margin-top: 15px;
-            padding: 15px;
-            text-align: right;
-            font-size: 20px;
-            font-weight: 800;
-            background: rgba(0,0,0,0.3);
-            border-radius: 12px;
-        }
-
-        .total-row span {
-            color: var(--primary-neon);
-            font-size: 24px;
         }
 
         .error-message {
-            margin-top: 15px;
-            padding: 14px;
-            border-radius: 12px;
-            background: rgba(255, 59, 48, 0.1);
-            border: 1px solid var(--danger);
-            text-align: center;
-            color: var(--danger);
-            font-weight: bold;
-            font-size: 14px;
             display: none;
+            margin-top: 14px;
+            padding: 12px;
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--danger);
+            background: rgba(255, 77, 61, 0.1);
+            border: 1px solid var(--danger);
+            border-radius: 3px;
         }
 
         .error-message.show {
             display: block;
-            animation: shake 0.5s ease;
+            animation: shake 0.4s ease;
         }
 
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-10px); }
-            75% { transform: translateX(10px); }
+            25% { transform: translateX(-7px); }
+            75% { transform: translateX(7px); }
         }
 
+        /* ============ CART ============ */
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 13px;
+            margin-bottom: 8px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--acid);
+            border-radius: 3px;
+        }
+
+        .cart-qty-btn {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0a0c0e;
+            border: 1px solid var(--line-2);
+            border-radius: 2px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.12s ease;
+        }
+
+        .cart-qty-btn:active { transform: scale(0.9); background: #1b1e23; }
+
+        .cart-summary-floating {
+            width: 100%;
+            margin-top: 18px;
+            padding: 16px;
+            background: var(--acid);
+            border: none;
+            border-radius: 3px;
+            color: #06070a;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            clip-path: polygon(0 0, 100% 0, 100% 74%, 96% 100%, 0 100%);
+            box-shadow: 0 8px 28px rgba(200, 255, 46, 0.2);
+            transition: transform 0.15s ease;
+        }
+
+        .cart-summary-floating:active { transform: scale(0.985); }
+
+        .cart-summary-floating:disabled {
+            background: #2a2e34;
+            color: var(--muted);
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .discount-row, .shipping-row, .gift-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 11px;
+            margin-bottom: 8px;
+            border-radius: 3px;
+            font-size: 12.5px;
+        }
+
+        .discount-row {
+            background: rgba(200, 255, 46, 0.07);
+            border: 1px dashed rgba(200, 255, 46, 0.4);
+        }
+
+        .discount-row span { color: var(--acid); font-weight: 800; }
+
+        .shipping-row {
+            background: var(--bg-2);
+            border: 1px solid var(--line);
+        }
+
+        .shipping-row .free { color: var(--acid); font-weight: 800; }
+
+        .gift-row {
+            background: rgba(217, 227, 238, 0.05);
+            border: 1px dashed var(--line-2);
+            color: #c3c9d1;
+        }
+
+        .total-row {
+            margin-top: 12px;
+            padding: 14px;
+            text-align: right;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #a8b0ba;
+            background: #06070a;
+            border: 1px solid var(--line);
+            border-radius: 3px;
+        }
+
+        .total-row span {
+            font-family: 'Anton', 'Arial Narrow', sans-serif;
+            font-size: 26px;
+            letter-spacing: 0.5px;
+            color: var(--acid);
+            margin-left: 8px;
+        }
+
+        /* ============ REVIEWS ============ */
+
+        .reviews-header { margin-bottom: 18px; }
+
+        .reviews-header h2 {
+            font-family: 'Anton', 'Arial Narrow', sans-serif;
+            font-weight: 400;
+            font-size: 26px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .reviews-header p {
+            font-size: 12.5px;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        .review-card {
+            padding: 16px;
+            margin-bottom: 9px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--chrome-lo);
+            border-radius: 3px;
+            transition: border-color 0.15s ease;
+        }
+
+        .review-card:active { border-left-color: var(--acid); }
+
+        .review-stars {
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: var(--acid);
+            margin-bottom: 7px;
+        }
+
+        .review-text {
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: #d5dae0;
+            margin-bottom: 9px;
+        }
+
+        .review-user {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: var(--muted);
+        }
+
+        /* ============ NAV ============ */
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100vw;
+            display: flex;
+            justify-content: space-around;
+            padding: 9px 0;
+            padding-bottom: calc(9px + env(safe-area-inset-bottom, 0px));
+            background: rgba(9, 10, 12, 0.97);
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
+            border-top: 1px solid var(--line);
+            z-index: 999;
+        }
+
+        .nav-tab {
+            position: relative;
+            width: 25%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 4px;
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: color 0.15s ease;
+        }
+
+        .nav-tab:active { transform: scale(0.92); }
+
+        .nav-tab .icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            transition: transform 0.15s ease;
+        }
+
+        .nav-tab .icon svg {
+            width: 21px;
+            height: 21px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .nav-tab.active { color: var(--acid); }
+        .nav-tab.active .icon { transform: translateY(-1px); }
+        .nav-tab.active .icon svg { filter: drop-shadow(0 0 7px rgba(200, 255, 46, 0.55)); }
+
+        .badge-cart-count {
+            position: absolute;
+            top: -3px;
+            right: 16px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--acid);
+            color: #06070a;
+            border-radius: 9px;
+            font-size: 10px;
+            font-weight: 800;
+            animation: popIn 0.25s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        /* ============ FLOATING CONTACT ============ */
+
+        .floating-contact {
+            position: fixed;
+            right: 14px;
+            bottom: 96px;
+            z-index: 998;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 18px;
+            background: #06070a;
+            border: 1px solid var(--acid);
+            border-radius: 3px;
+            color: var(--acid);
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.85), 0 0 0 4px rgba(8, 9, 10, 0.55);
+            transition: all 0.15s ease;
+        }
+
+        .floating-contact:active {
+            transform: scale(0.95);
+            background: var(--acid);
+            color: #06070a;
+        }
+
+        /* ============ MISC ============ */
+
+        .new-order-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 13px;
+            padding: 13px 24px;
+            background: var(--acid);
+            border: none;
+            border-radius: 3px;
+            color: #06070a;
+            font-size: 12.5px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .new-order-btn.secondary {
+            background: none;
+            border: 1px solid var(--acid);
+            color: var(--acid);
+        }
+
+        .new-order-btn:active { transform: scale(0.95); }
+
         .order-preview {
-            background: #1a1a1a;
-            border: 1px solid #333;
-            border-radius: 12px;
-            padding: 15px;
-            margin: 15px 0;
-            text-align: left;
+            margin: 13px 0;
+            padding: 13px;
             max-height: 200px;
             overflow-y: auto;
+            text-align: left;
+            background: #06070a;
+            border: 1px solid var(--line);
+            border-radius: 3px;
         }
 
         .order-preview pre {
             white-space: pre-wrap;
             word-wrap: break-word;
-            font-family: 'Courier New', monospace;
-            font-size: 12px;
-            color: #ccc;
-            line-height: 1.4;
+            font-family: ui-monospace, 'Courier New', monospace;
+            font-size: 11.5px;
+            line-height: 1.45;
+            color: #b9c1cb;
         }
 
         .order-preview-label {
-            font-size: 11px;
-            color: var(--text-hint);
-            margin-bottom: 8px;
+            margin-bottom: 7px;
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            color: var(--muted);
         }
 
-        .sending-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.8);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 100002;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .sending-overlay.show {
-            display: flex;
-        }
-
-        .sending-spinner {
-            width: 60px;
-            height: 60px;
-            border: 4px solid rgba(0,255,102,0.3);
-            border-top-color: var(--primary-neon);
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(0, 0, 0, 0.3);
+            border-top-color: #000;
             border-radius: 50%;
-            animation: spin 1s linear infinite;
+            animation: spin 0.85s linear infinite;
         }
 
-        .sending-text {
-            color: var(--primary-neon);
-            font-size: 18px;
-            font-weight: bold;
+        @media (max-width: 380px) {
+            .products-grid { grid-template-columns: 1fr; }
+            .product-card:nth-child(6n+1) { grid-column: span 1; }
+            .gram-quick-btn { padding: 4px 6px; font-size: 10px; }
+            .brand-header h1 { font-size: 34px; }
         }
 
-        /* CARD PAYMENT GATEWAY STYLES */
-        .card-gateway-form {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            border: 2px solid #3a3a55;
-            border-radius: 16px;
-            padding: 20px;
-            margin-top: 15px;
-            display: none;
-            animation: slideDown 0.3s ease;
+        @media (prefers-reduced-motion: reduce) {
+            .promo-banner::after { animation: none; }
         }
-
-        .card-gateway-form.active {
-            display: block;
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .card-brands {
-            display: flex;
-            gap: 10px;
-        }
-
-        .card-brand-icon {
-            width: 50px;
-            height: 32px;
-            background: #fff;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 11px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-        }
-
-        .card-brand-icon.visa {
-            background: linear-gradient(135deg, #1a1f71 0%, #005ce6 100%);
-            color: #fff;
-            border: 1px solid #1a1f71;
-        }
-
-        .card-brand-icon.mastercard {
-            background: linear-gradient(135deg, #eb001b 0%, #f79e1b 100%);
-            color: #fff;
-            border: 1px solid #eb001b;
-        }
-
-        .card-brand-icon.amex {
-            background: linear-gradient(135deg, #002663 0%, #008cc9 100%);
-            color: #fff;
-            border: 1px solid #002663;
-        }
-
-        .card-input-group {
-            margin-bottom: 15px;
-        }
-
-        .card-input-group label {
-            display: block;
-            font-size: 11px;
-            color: var(--text-hint);
-            margin-bottom: 6px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-        }
-
-        .card-input {
-            width: 100%;
-            padding: 14px;
-            background: rgba(0,0,0,0.4);
-            border: 1px solid #444;
-            border-radius: 12px;
-            color: white;
-            font-size: 16px;
-            font-family: 'Courier New', monospace;
-            letter-spacing: 1px;
-            transition: all 0.2s;
-        }
-
-        .card-input:focus {
-            border-color: #00d4aa;
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.15);
-        }
-
-        .card-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .card-security-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 15px;
-            padding: 12px;
-            background: rgba(0, 212, 170, 0.05);
-            border-radius: 10px;
-            border: 1px solid rgba(0, 212, 170, 0.2);
-        }
-
-        .card-security-info span {
-            font-size: 12px;
-            color: var(--text-hint);
-            line-height: 1.4;
-        }
-
-        .card-pay-btn {
-            width: 100%;
-            margin-top: 20px;
-            padding: 16px;
-            background: linear-gradient(135deg, #00d4aa 0%, #00a884 100%);
-            border: none;
-            border-radius: 12px;
-            color: #000;
-            font-weight: bold;
-            font-size: 16px;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .card-pay-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 212, 170, 0.3);
-        }
-
-        .card-pay-btn:active {
-            transform: translateY(0);
-        }
-
-        .card-pay-btn:disabled {
-            background: #444;
-            color: #888;
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
-        }
-
-        .secure-badge {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 15px;
-            font-size: 11px;
-            color: var(--text-hint);
-        }
-
-        /* GATEWAY MAINTENANCE POPUP STYLES */
-        .gateway-maintenance-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.95);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 100005;
-            flex-direction: column;
-            padding: 20px;
-            backdrop-filter: blur(5px);
-        }
-        
-        .gateway-maintenance-overlay.show {
-            display: flex;
-            animation: fadeIn 0.3s ease;
-        }
-        
-        .gateway-maintenance-box {
-            background: var(--bg-card);
-            border: 2px solid var(--warning);
-            border-radius: 16px;
-            padding: 30px;
-            max-width: 400px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 10px 40px rgba(255, 204, 0, 0.2);
-        }
-
-        .card-input.visa-detected { border-color: #1a1f71; }
-        .card-input.mastercard-detected { border-color: #eb001b; }
-        .card-input.amex-detected { border-color: #002663; }
     </style>
 </head>
 <body>
@@ -1268,7 +1523,7 @@
     <!-- Sending Overlay -->
     <div class="sending-overlay" id="sendingOverlay">
         <div class="sending-spinner"></div>
-        <div class="sending-text">Invio ordine in corso...</div>
+        <div class="sending-text" id="txt-sending">Sending order...</div>
     </div>
 
     <!-- Toast -->
@@ -1277,7 +1532,7 @@
     <!-- Lightbox -->
     <div class="lightbox-modal" id="lightbox" onclick="closeLightbox()">
         <span class="lightbox-close">&times;</span>
-        <img class="lightbox-content" id="lightbox-img" src="" alt="Zoom" onclick="event.stopPropagation()" referrerpolicy="no-referrer">
+        <div class="lightbox-frame" onclick="event.stopPropagation()"><img class="lightbox-content" id="lightbox-img" src="" alt="Zoom" draggable="false" referrerpolicy="no-referrer"></div>
     </div>
 
     <!-- Top Controls -->
@@ -1301,16 +1556,17 @@
 
     <!-- Header -->
     <div class="brand-header">
-        <div class="main-logo-container" onclick="openLightbox('https://i.imgur.com/GO6zIdq.png')">
-            <img src="https://i.imgur.com/GO6zIdq.png" alt="Mrshop20" referrerpolicy="no-referrer">
+        <div style="font-size:9px; font-weight:800; letter-spacing:2.6px; text-transform:uppercase; color:var(--muted); margin-bottom:14px;">Premium Dispatch &mdash; 24/7</div>
+        <div class="main-logo-container" onclick="openLightbox('https://files.catbox.moe/ed9656.jpg')">
+            <img src="https://files.catbox.moe/ed9656.jpg" alt="Liberty Express" referrerpolicy="no-referrer">
         </div>
-        <h1>Mrshop20</h1>
+        <h1>Liberty Express</h1>
         <p id="txt-header-sub">Direct From Source • Delivery in 1 hour!</p>
     </div>
 
     <!-- Promo Banner -->
     <div class="promo-banner" id="txt-promo">
-        🔥 Min. Order 30€ + 10€ Shipping | FREE Shipping & Gifts from 50€ up!
+        🔥 Min. Order {min} + {ship} Shipping | FREE Shipping & Gifts from {free} up!
     </div>
 
     <!-- Gift Banner -->
@@ -1318,7 +1574,7 @@
         <img class="gift-thumb" src="https://i.imgur.com/7835lP2.jpg" alt="Gifts" onclick="openLightbox(this.src)" referrerpolicy="no-referrer">
         <div>
             <strong id="gift-title" style="color: var(--secondary-neon); display: block; margin-bottom: 5px;">🎁 FREE GIFTS</strong>
-            <span id="gift-desc" style="font-size: 13px; color: var(--text-hint);">Clipper lighter, rolling papers and filters included free in every order from 50€!</span>
+            <span id="gift-desc" style="font-size: 13px; color: var(--text-hint);">Clipper lighter, rolling papers and filters included free in every order from {free}!</span>
         </div>
     </div>
 
@@ -1332,7 +1588,7 @@
 
     <!-- Cart View -->
     <div id="view-chat" class="app-view">
-        <h2 id="txt-cart-title" style="margin-bottom:20px; font-size: 24px;">🛒 Your Cart</h2>
+        <h2 id="txt-cart-title" style="margin-bottom:20px; font-size: 26px; font-family:'Anton',sans-serif; font-weight:400; letter-spacing:.6px; text-transform:uppercase;">🛒 Your Cart</h2>
         
         <div class="success-message" id="orderSuccessMsg"></div>
         <div class="error-message" id="errorMsg"></div>
@@ -1528,7 +1784,7 @@
         <div class="info-section">
             <h3 id="info-p3-t"></h3>
             <p id="info-p3-d"></p>
-            <a href="https://t.me/mrshop20" target="_blank" class="tg-link-btn" id="btn-contact-tg"></a>
+            <a href="https://t.me/Liberty_express" target="_blank" class="tg-link-btn" id="btn-contact-tg"></a>
         </div>
     </div>
 
@@ -1545,7 +1801,7 @@
     <!-- Floating Contact -->
     <button class="floating-contact" id="floatingContactBtn" onclick="openContact()">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+            <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/>
         </svg>
         <span id="contactBtnText">Contact</span>
     </button>
@@ -1553,20 +1809,20 @@
     <!-- Bottom Navigation -->
     <div class="bottom-nav">
         <button class="nav-tab active" id="tab-btn-menu" onclick="switchTab('menu')">
-            <span class="icon">🌿</span>
+            <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 20c0-8 6-14 16-16 0 10-5 16-13 16H4z"/><path d="M4 20C8 16 12 12 18 9"/></svg></span>
             <span id="tab-menu">Menu</span>
         </button>
         <button class="nav-tab" id="tab-btn-chat" onclick="switchTab('chat')">
-            <span class="icon">🛒</span>
+            <span class="icon"><svg viewBox="0 0 24 24"><circle cx="9.5" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2 3h3l2.7 11.5h11L21 7H6"/></svg></span>
             <span id="tab-cart">Cart</span>
             <span class="badge-cart-count" id="cartBadge" style="display:none;">0</span>
         </button>
         <button class="nav-tab" id="tab-btn-info" onclick="switchTab('info')">
-            <span class="icon">ℹ️</span>
+            <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.6v.2"/></svg></span>
             <span id="tab-info">Info</span>
         </button>
         <button class="nav-tab" id="tab-btn-reviews" onclick="switchTab('reviews')">
-            <span class="icon">⭐</span>
+            <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.9l6.1-.8z"/></svg></span>
             <span id="tab-reviews">Reviews</span>
         </button>
     </div>
@@ -1583,10 +1839,10 @@
         }
 
         // CONFIGURAZIONE
-        const STORAGE_KEY = 'mrshop20_cart_v1';
-        const BOT_TOKEN = '8948215289:AAEZgQeNkoLfkViju5mzD1IubdJqo7MitFA';
-        const TARGET_GROUP = '-1004430797152';
-        const BOT_USERNAME = 'Botordini_bot';
+        const STORAGE_KEY = 'liberty_express_cart_v1';
+        const BOT_TOKEN = '8874724828:AAHv0WtWtB6qQ5i0PqBMRptOqKe6TKgAGqY';
+        const TARGET_GROUP = '-1004323447764'; // LGT ORDER (supergruppo: serve il prefisso -100)
+        const BOT_USERNAME = 'darkstoccu_bot';
         
         let cart = {};
         let currentLang = 'en';
@@ -1616,13 +1872,13 @@
                 gateStatusOk: "✅ DELIVERY AVAILABLE! Our instant network is fully operational in your area. Guaranteed delivery within 20-30 minutes from order confirmation.",
                 gateStatusErr: "❌ DELIVERY NOT AVAILABLE! The city name entered seems invalid or not covered by our rapid rider distribution network. Please check the spelling.",
                 sub: "Direct From Source • Delivery in 1 hour!",
-                promo: "🔥 Min. Order 30€ + 10€ Shipping | FREE Shipping & Gifts from 50€ up!",
+                promo: "🔥 Min. Order {min} + {ship} Shipping | FREE Shipping & Gifts from {free} up!",
                 cart: "Cart", info: "Info", reviews: "Reviews", menu: "Menu",
                 empty: "Your cart is empty. Add products from the Menu!",
                 city: "CITY", address: "ADDRESS", cap: "ZIP CODE", time: "PREFERRED DELIVERY TIME",
                 pay: "Payment Method", confirm: "SEND ORDER",
                 giftT: "🎁 FREE GIFTS",
-                giftD: "Clipper lighter, rolling papers and filters included free in every order from 50€!",
+                giftD: "Clipper lighter, rolling papers and filters included free in every order from {free}!",
                 giftLabel: "Free Gift",
                 asap: "As soon as possible / ASAP",
                 ship: "Express Shipping 24/48h (Wholesale Prices)",
@@ -1657,7 +1913,7 @@
                 infD3: "We selected only the highest grade ultra-thin unbleached rolling papers and organic filters for our community, included as a standard asset in our distribution catalog.",
                 infT4: "💬 Direct Contact & Support",
                 infD4: "Need help or have questions before ordering? Get in touch with our live operator on Telegram immediately.",
-                btnContact: "💬 Contact @mrshop20",
+                btnContact: "💬 Contact @Liberty_express",
                 revTitle: "Verified Customer Reviews",
                 revSub: "Real reviews from our trusted community.",
                 btnGroupRev: "⭐️ Join Reviews Channel",
@@ -1665,23 +1921,24 @@
                 totEff: "Total Price",
                 free: "FREE",
                 shippingCostText: "Shipping",
-                minOrderErr: "Minimum order is 30€! Please add more items.",
+                minOrderErr: "Minimum order is {min}! Please add more items.",
                 fieldErr: "Please fill City, Address and ZIP code fields!",
                 discountTxt: "Quantity Discount",
                 orderSuccess: "✅ Order sent successfully!",
+                sending: "Sending order...",
                 orderSent: "✅ Your order has been sent to our team! We will contact you soon.",
-                copySuccess: "✅ Order copied! Paste it to @Botordini_bot",
+                copySuccess: "✅ Order copied! Paste it to @darkstoccu_bot",
                 contact: "Contact",
                 newOrder: "🛒 New Order",
-                orderError: "❌ Error sending order. Please try again or contact @Botordini_bot",
+                orderError: "❌ Error sending order. Please try again or contact @darkstoccu_bot",
                 cats: {
-                    flowers: "🌿 Weed",
-                    hash: "🍯 Hash",
-                    edibles: "🍫 Edibles",
-                    vapes: "💨 Vapes",
-                    mushrooms: "🍄 Mushrooms",
-                    prerolls: "🚬 Prerolls",
-                    special: "🔥 Special"
+                    flowers: "Weed",
+                    hash: "Hash",
+                    edibles: "Edibles",
+                    vapes: "Vapes",
+                    mushrooms: "Mushrooms",
+                    prerolls: "Prerolls",
+                    special: "Special"
                 },
                 revs: [
                     {text: "Just received my order from yesterday. The product quality exceeded my expectations - perfectly cured, sticky and dense. The aroma is incredible with sweet citrus notes. Delivery was stealthy and arrived right on time. Will definitely be a returning customer!", user: "@alex_martinez92 - 2 hours ago"},
@@ -1699,13 +1956,13 @@
                 gateStatusOk: "✅ CONSEGNA DISPONIBILE! La nostra rete istantanea è completamente operativa nella tua zona. Consegna garantita entro 20-30 minuti dalla conferma dell'ordine.",
                 gateStatusErr: "❌ CONSEGNA NON DISPONIBILE! Il nome della città inserito sembra non valido o non coperto dalla nostra rete di distribuzione. Controlla l'ortografia.",
                 sub: "Direttamente alla Fonte • Consegna in 1 ora!",
-                promo: "🔥 Ordine Minimo 30€ + 10€ Spedizione | Consegna GRATIS da 50€!",
+                promo: "🔥 Ordine Minimo {min} + {ship} Spedizione | Consegna GRATIS da {free}!",
                 cart: "Carrello", info: "Info", reviews: "Recensioni", menu: "Menu",
                 empty: "Il tuo carrello è vuoto. Aggiungi prodotti dal Menu!",
                 city: "CITTÀ", address: "INDIRIZZO", cap: "CAP", time: "ORARIO CONSEGNA",
                 pay: "Metodo di Pagamento", confirm: "INVIA ORDINE",
                 giftT: "🎁 REGALO COMPRESO",
-                giftD: "Accendino Clipper, Cartine e Filtri inclusi gratis per ordini da 50€!",
+                giftD: "Accendino Clipper, Cartine e Filtri inclusi gratis per ordini da {free}!",
                 giftLabel: "Regalo Gratis",
                 asap: "Appena possibile / ASAP",
                 ship: "Spedizione Express 24/48h (Prezzi Ingrosso)",
@@ -1740,7 +1997,7 @@
                 infD3: "Abbiamo selezionato cartine ultra sottili non sbiancate e filtri organici di altissima qualità, inclusi nel catalogo.",
                 infT4: "💬 Contatto Diretto",
                 infD4: "Hai bisogno di aiuto? Contatta immediatamente il nostro operatore su Telegram.",
-                btnContact: "💬 Contatta @mrshop20",
+                btnContact: "💬 Contatta @Liberty_express",
                 revTitle: "Recensioni Verificate",
                 revSub: "Recensioni reali dalla nostra community.",
                 btnGroupRev: "⭐️ Unisciti al Canale",
@@ -1748,23 +2005,24 @@
                 totEff: "Totale",
                 free: "GRATIS",
                 shippingCostText: "Spedizione",
-                minOrderErr: "L'ordine minimo è di 30€!",
+                minOrderErr: "L'ordine minimo è di {min}!",
                 fieldErr: "Compila Città, Indirizzo e CAP!",
                 discountTxt: "Sconto Quantità",
                 orderSuccess: "✅ Ordine inviato con successo!",
+                sending: "Invio ordine in corso...",
                 orderSent: "✅ Il tuo ordine è stato inviato al nostro team! Ti contatteremo presto.",
-                copySuccess: "✅ Ordine copiato! Incollalo su @Botordini_bot",
+                copySuccess: "✅ Ordine copiato! Incollalo su @darkstoccu_bot",
                 contact: "Contatta",
                 newOrder: "🛒 Nuovo Ordine",
-                orderError: "❌ Errore nell'invio dell'ordine. Riprova o contatta @Botordini_bot",
+                orderError: "❌ Errore nell'invio dell'ordine. Riprova o contatta @darkstoccu_bot",
                 cats: {
-                    flowers: "🌿 Weed",
-                    hash: "🍯 Hash",
-                    edibles: "🍫 Edibles",
-                    vapes: "💨 Vapes",
-                    mushrooms: "🍄 Mushrooms",
-                    prerolls: "🚬 Prerolls",
-                    special: "🔥 Special"
+                    flowers: "Weed",
+                    hash: "Hash",
+                    edibles: "Edibles",
+                    vapes: "Vapes",
+                    mushrooms: "Mushrooms",
+                    prerolls: "Prerolls",
+                    special: "Special"
                 },
                 revs: [
                     {text: "Appena ricevuto il mio ordine di ieri. La qualità del prodotto ha superato le mie aspettative - perfettamente curato, appiccicoso e denso. Consegna stealth e puntuale. Tornerò sicuramente!", user: "@alex_martinez92 - 2 ore fa"},
@@ -1782,13 +2040,13 @@
                 gateStatusOk: "✅ LIVRAISON DISPONIBLE! Notre réseau est opérationnel. Livraison en 20-30 min.",
                 gateStatusErr: "❌ LIVRAISON NON DISPONIBLE! Ville invalide ou non couverte.",
                 sub: "Direct de la source • Livraison en 1h!",
-                promo: "🔥 Min. 30€ + 10€ Expédition | GRATUIT dès 50€!",
+                promo: "🔥 Min. {min} + {ship} Expédition | GRATUIT dès {free}!",
                 cart: "Panier", info: "Infos", reviews: "Avis", menu: "Menu",
                 empty: "Votre panier est vide!",
                 city: "VILLE", address: "ADRESSE", cap: "CODE POSTAL", time: "HEURE LIVRAISON",
                 pay: "Mode de paiement", confirm: "ENVOYER COMMANDE",
                 giftT: "🎁 CADEAUX GRATUITS",
-                giftD: "Briquet Clipper, feuilles et filtres inclus dès 50€!",
+                giftD: "Briquet Clipper, feuilles et filtres inclus dès {free}!",
                 giftLabel: "Cadeau Gratuit",
                 asap: "Aussitôt que possible",
                 ship: "Livraison Express 24/48h (Prix de gros)",
@@ -1822,8 +2080,8 @@
                 infT3: "🌿 Feuilles Premium",
                 infD3: "Feuilles ultrafines non blanchies et filtres organiques inclus.",
                 infT4: "💬 Contact",
-                infD4: "Besoin d'aide? Contactez @mrshop20.",
-                btnContact: "💬 Contacter @mrshop20",
+                infD4: "Besoin d'aide? Contactez @Liberty_express.",
+                btnContact: "💬 Contacter @Liberty_express",
                 revTitle: "Avis Vérifiés",
                 revSub: "Vrais avis de nos clients.",
                 btnGroupRev: "⭐️ Rejoindre le Canal",
@@ -1831,23 +2089,24 @@
                 totEff: "Prix Total",
                 free: "GRATUIT",
                 shippingCostText: "Expédition",
-                minOrderErr: "Commande minimum: 30€!",
+                minOrderErr: "Commande minimum: {min}!",
                 fieldErr: "Remplissez tous les champs!",
                 discountTxt: "Remise quantité",
                 orderSuccess: "✅ Commande envoyée!",
+                sending: "Envoi de la commande...",
                 orderSent: "✅ Votre commande a été envoyée à notre équipe! Nous vous contacterons bientôt.",
-                copySuccess: "✅ Commande copiée! Collez-la sur @Botordini_bot",
+                copySuccess: "✅ Commande copiée! Collez-la sur @darkstoccu_bot",
                 contact: "Contacter",
                 newOrder: "🛒 Nouvelle Commande",
-                orderError: "❌ Erreur d'envoi. Réessayez ou contactez @Botordini_bot",
+                orderError: "❌ Erreur d'envoi. Réessayez ou contactez @darkstoccu_bot",
                 cats: {
-                    flowers: "🌿 Weed",
-                    hash: "🍯 Hash",
-                    edibles: "🍫 Edibles",
-                    vapes: "💨 Vapes",
-                    mushrooms: "🍄 Mushrooms",
-                    prerolls: "🚬 Prerolls",
-                    special: "🔥 Special"
+                    flowers: "Weed",
+                    hash: "Hash",
+                    edibles: "Edibles",
+                    vapes: "Vapes",
+                    mushrooms: "Mushrooms",
+                    prerolls: "Prerolls",
+                    special: "Special"
                 },
                 revs: [
                     {text: "Commande reçue d'hier, la qualité a dépassé mes attentes. Livraison discrète et ponctuelle. Je reviendrai!", user: "@alex_martinez92 - il y a 2 heures"},
@@ -1865,13 +2124,13 @@
                 gateStatusOk: "✅ LIEFERUNG VERFÜGBAR! Netzwerk aktiv. Lieferung in 20-30 Min.",
                 gateStatusErr: "❌ NICHT VERFÜGBAR! Stadt nicht im Netzwerk.",
                 sub: "Direkt von der Quelle • Lieferung in 1 Std!",
-                promo: "🔥 Mindestbestellwert 30€ + 10€ Versand | KOSTENLOS ab 50€!",
+                promo: "🔥 Mindestbestellwert {min} + {ship} Versand | KOSTENLOS ab {free}!",
                 cart: "Warenkorb", info: "Info", reviews: "Bewertungen", menu: "Menü",
                 empty: "Ihr Warenkorb ist leer!",
                 city: "STADT", address: "ADRESSE", cap: "PLZ", time: "LIEFERZEIT",
                 pay: "Zahlungsmethode", confirm: "BESTELLUNG SENDEN",
                 giftT: "🎁 GRATIS GESCHENKE",
-                giftD: "Clipper Feuerzeug, Blättchen und Filter ab 50€!",
+                giftD: "Clipper Feuerzeug, Blättchen und Filter ab {free}!",
                 giftLabel: "Gratis Geschenk",
                 asap: "Schnellstmöglich",
                 ship: "Expressversand 24/48h (Großhandel)",
@@ -1905,8 +2164,8 @@
                 infT3: "🌿 Premium Blättchen",
                 infD3: "Ultradünne, ungebleichte Blättchen und Bio-Filter inklusive.",
                 infT4: "💬 Kontakt",
-                infD4: "Hilfe nötig? Kontaktieren Sie @mrshop20.",
-                btnContact: "💬 Kontakt @mrshop20",
+                infD4: "Hilfe nötig? Kontaktieren Sie @Liberty_express.",
+                btnContact: "💬 Kontakt @Liberty_express",
                 revTitle: "Kundenbewertungen",
                 revSub: "Echte Bewertungen.",
                 btnGroupRev: "⭐️ Kanal Beitreten",
@@ -1914,23 +2173,24 @@
                 totEff: "Gesamtpreis",
                 free: "KOSTENLOS",
                 shippingCostText: "Versand",
-                minOrderErr: "Mindestbestellwert 30€!",
+                minOrderErr: "Mindestbestellwert {min}!",
                 fieldErr: "Alle Felder ausfüllen!",
                 discountTxt: "Mengenrabatt",
                 orderSuccess: "✅ Bestellung gesendet!",
+                sending: "Bestellung wird gesendet...",
                 orderSent: "✅ Ihre Bestellung wurde an unser Team gesendet! Wir werden Sie bald kontaktieren.",
-                copySuccess: "✅ Bestellung kopiert! Fügen Sie sie bei @Botordini_bot ein",
+                copySuccess: "✅ Bestellung kopiert! Fügen Sie sie bei @darkstoccu_bot ein",
                 contact: "Kontakt",
                 newOrder: "🛒 Neue Bestellung",
-                orderError: "❌ Sendefehler. Versuchen Sie es erneut oder kontaktieren Sie @Botordini_bot",
+                orderError: "❌ Sendefehler. Versuchen Sie es erneut oder kontaktieren Sie @darkstoccu_bot",
                 cats: {
-                    flowers: "🌿 Weed",
-                    hash: "🍯 Hash",
-                    edibles: "🍫 Edibles",
-                    vapes: "💨 Vapes",
-                    mushrooms: "🍄 Mushrooms",
-                    prerolls: "🚬 Prerolls",
-                    special: "🔥 Special"
+                    flowers: "Weed",
+                    hash: "Hash",
+                    edibles: "Edibles",
+                    vapes: "Vapes",
+                    mushrooms: "Mushrooms",
+                    prerolls: "Prerolls",
+                    special: "Special"
                 },
                 revs: [
                     {text: "Bestellung von gestern erhalten, Qualität hat Erwartungen übertroffen. Diskrete und pünktliche Lieferung. Komme wieder!", user: "@alex_martinez92 - vor 2 Stunden"},
@@ -1948,13 +2208,13 @@
                 gateStatusOk: "✅ ДОСТАВКА ДОСТУПНА! Сеть активна. Доставка за 20-30 мин.",
                 gateStatusErr: "❌ ДОСТАВКА НЕДОСТУПНА! Город не поддерживается.",
                 sub: "Прямые поставки • Доставка за 1 час!",
-                promo: "🔥 Мин. заказ 30€ + 10€ Доставка | БЕСПЛАТНО от 50€!",
+                promo: "🔥 Мин. заказ {min} + {ship} Доставка | БЕСПЛАТНО от {free}!",
                 cart: "Корзина", info: "Инфо", reviews: "Отзывы", menu: "Меню",
                 empty: "Ваша корзина пуста!",
                 city: "ГОРОД", address: "АДРЕС", cap: "ИНДЕКС", time: "ВРЕМЯ ДОСТАВКИ",
                 pay: "Способ оплаты", confirm: "ОТПРАВИТЬ ЗАКАЗ",
                 giftT: "🎁 БЕСПЛАТНЫЕ ПОДАРКИ",
-                giftD: "Зажигалка Clipper, бумага и фильтры от 50€!",
+                giftD: "Зажигалка Clipper, бумага и фильтры от {free}!",
                 giftLabel: "Бесплатный подарок",
                 asap: "Как можно скорее",
                 ship: "Экспресс 24/48ч (Оптовые цены)",
@@ -1988,8 +2248,8 @@
                 infT3: "🌿 Бумага премиум",
                 infD3: "Ультратонкая неотбеленная бумага и органические фильтры.",
                 infT4: "💬 Контакт",
-                infD4: "Нужна помощь? Пишите @mrshop20 в Telegram.",
-                btnContact: "💬 Связаться @mrshop20",
+                infD4: "Нужна помощь? Пишите @Liberty_express в Telegram.",
+                btnContact: "💬 Связаться @Liberty_express",
                 revTitle: "Отзывы клиентов",
                 revSub: "Реальные отзывы.",
                 btnGroupRev: "⭐️ Присоединиться к каналу",
@@ -1997,23 +2257,24 @@
                 totEff: "Итоговая цена",
                 free: "БЕСПЛАТНО",
                 shippingCostText: "Доставка",
-                minOrderErr: "Минимальный заказ 30€!",
+                minOrderErr: "Минимальный заказ {min}!",
                 fieldErr: "Заполните все поля!",
                 discountTxt: "Скидка за количество",
                 orderSuccess: "✅ Заказ отправлен!",
+                sending: "Отправка заказа...",
                 orderSent: "✅ Ваш заказ отправлен нашей команде! Мы скоро свяжемся с вами.",
-                copySuccess: "✅ Заказ скопирован! Вставьте его @Botordini_bot",
+                copySuccess: "✅ Заказ скопирован! Вставьте его @darkstoccu_bot",
                 contact: "Связаться",
                 newOrder: "🛒 Новый Заказ",
-                orderError: "❌ Ошибка отправки. Повторите попытку или свяжитесь с @Botordini_bot",
+                orderError: "❌ Ошибка отправки. Повторите попытку или свяжитесь с @darkstoccu_bot",
                 cats: {
-                    flowers: "🌿 Weed",
-                    hash: "🍯 Hash",
-                    edibles: "🍫 Edibles",
-                    vapes: "💨 Vapes",
-                    mushrooms: "🍄 Mushrooms",
-                    prerolls: "🚬 Prerolls",
-                    special: "🔥 Special"
+                    flowers: "Weed",
+                    hash: "Hash",
+                    edibles: "Edibles",
+                    vapes: "Vapes",
+                    mushrooms: "Mushrooms",
+                    prerolls: "Prerolls",
+                    special: "Special"
                 },
                 revs: [
                     {text: "Только что получил заказ. Качество превзошло ожидания. Доставка скрытная и точно в срок. Обязательно вернусь!", user: "@alex_martinez92 - 2 часа назад"},
@@ -2041,7 +2302,7 @@
             { id: "f12", name: "Sour Diesel", category: "flowers", price: 12, img: "https://i.imgur.com/pS5sukI.jpg", desc: "Premium Indoor • 27% THC • Pungent", isGramAsset: true },
             { id: "f13", name: "Rainbow Zaza", category: "flowers", price: 12, img: "https://i.imgur.com/Zi019co.jpg", desc: "Premium Indoor • 28% THC • Colorful", isGramAsset: true },
             { id: "f14", name: "Bubblegum Gusher", category: "flowers", price: 12, img: "https://i.imgur.com/MhDwfmI.jpg", desc: "Premium Indoor • 26% THC • Candy", isGramAsset: true },
-            { id: "f15", name: "Premium Selection (Wholesale)", category: "flowers", price: 4000, img: "https://i.imgur.com/BtdgyqR.jpg", desc: "Starts at 4000€ • Ask for Strain", isGramAsset: false, unit: "kg" },
+            { id: "f15", name: "Premium Selection (Wholesale)", category: "flowers", price: 4000, img: "https://i.imgur.com/BtdgyqR.jpg", desc: "Starts at {kg} • Ask for Strain", isGramAsset: false, unit: "kg" },
             { id: "h1", name: "Moroccan Dry", category: "hash", price: 10, img: "https://i.imgur.com/JazOzhP.jpg", desc: "Traditional Sift • 35% THC • Classic", isGramAsset: true },
             { id: "h2", name: "Frozen Sift FB", category: "hash", price: 15, img: "https://i.imgur.com/ik7mUV1.jpg", desc: "Full Bubble • 50% THC • Melting", isGramAsset: true },
             { id: "h3", name: "Premium Hash Selection", category: "hash", price: 10, img: "https://i.imgur.com/qRsKYsW.jpg", desc: "Various Imports • Ask stock", isGramAsset: true },
@@ -2061,6 +2322,162 @@
             { id: "s4", name: "💊 MDMA", category: "special", price: 60, img: "https://i.imgur.com/0U169zB.jpg", desc: "High Purity Dutch MDMA", isGramAsset: false }
         ];
 
+        // Descrizioni localizzate (fallback: desc inglese del prodotto)
+        const descI18n = {
+            it: {
+                f1: "Indoor Premium • 27% THC • Dolce e Crema",
+                f2: "Indoor Premium • 26% THC • Fruttato e Potente",
+                f3: "Indoor Premium • 25% THC • Ghiacciato e Fresco",
+                f4: "Indoor Premium • 28% THC • Uva e Frutti Rossi",
+                f5: "Indoor Premium • 29% THC • Ultra Potente",
+                f6: "Indoor Premium • 26% THC • Dolce e Terroso",
+                f7: "Indoor Premium • 25% THC • Energetico",
+                f8: "Indoor Premium • 26% THC • Classico",
+                f9: "Indoor Premium • 27% THC • Agrumato",
+                f10: "Indoor Premium • 25% THC • Frutti di Bosco",
+                f11: "Indoor Premium • 26% THC • Speziato",
+                f12: "Indoor Premium • 27% THC • Pungente",
+                f13: "Indoor Premium • 28% THC • Colorato",
+                f14: "Indoor Premium • 26% THC • Caramella",
+                f15: "Da {kg} • Chiedi la varietà",
+                h1: "Sift Tradizionale • 35% THC • Classico",
+                h2: "Full Bubble • 50% THC • Melt",
+                h3: "Import Vari • Chiedi disponibilità",
+                e1: "Dosaggio Lab • 40mg THC totali",
+                e2: "Alta Potenza • 60mg THC",
+                v1: "0.5ml • 85% THC • Premium",
+                v2: "0.5ml • 85% THC • Crema",
+                v3: "0.5ml • 85% THC • Morbido",
+                v4: "0.5ml • 85% THC • Puro",
+                m1: "Psilocibina • Secco • Potente",
+                m2: "Psilocibina • Alta Qualità",
+                p1: "Moon Rocket / Cali Woods",
+                p2: "Infuso al Kief • Premium",
+                s1: "Fishscale Pura • Colombia 1g",
+                s2: "Flacone Contagocce • 1ml • 200µg",
+                s3: "Glass Ice • Purezza Testata 1g",
+                s4: "MDMA Olandese Alta Purezza"
+            },
+            fr: {
+                f1: "Indoor Premium • 27% THC • Sucré et Crémeux",
+                f2: "Indoor Premium • 26% THC • Fruité et Puissant",
+                f3: "Indoor Premium • 25% THC • Givré et Frais",
+                f4: "Indoor Premium • 28% THC • Raisin et Baies",
+                f5: "Indoor Premium • 29% THC • Ultra Puissant",
+                f6: "Indoor Premium • 26% THC • Sucré et Terreux",
+                f7: "Indoor Premium • 25% THC • Énergique",
+                f8: "Indoor Premium • 26% THC • Classique",
+                f9: "Indoor Premium • 27% THC • Agrumes",
+                f10: "Indoor Premium • 25% THC • Baies",
+                f11: "Indoor Premium • 26% THC • Épicé",
+                f12: "Indoor Premium • 27% THC • Piquant",
+                f13: "Indoor Premium • 28% THC • Coloré",
+                f14: "Indoor Premium • 26% THC • Bonbon",
+                f15: "Dès {kg} • Demandez la variété",
+                h1: "Sift Traditionnel • 35% THC • Classique",
+                h2: "Full Bubble • 50% THC • Fondant",
+                h3: "Imports Variés • Demandez le stock",
+                e1: "Dosage Labo • 40mg THC total",
+                e2: "Haute Puissance • 60mg THC",
+                v1: "0.5ml • 85% THC • Premium",
+                v2: "0.5ml • 85% THC • Crémeux",
+                v3: "0.5ml • 85% THC • Doux",
+                v4: "0.5ml • 85% THC • Pur",
+                m1: "Psilocybine • Sec • Puissant",
+                m2: "Psilocybine • Haute Qualité",
+                p1: "Moon Rocket / Cali Woods",
+                p2: "Infusé au Kief • Premium",
+                s1: "Fishscale Pure • Colombie 1g",
+                s2: "Flacon Compte-gouttes • 1ml • 200µg",
+                s3: "Glass Ice • Pureté Testée 1g",
+                s4: "MDMA Néerlandaise Haute Pureté"
+            },
+            de: {
+                f1: "Indoor Premium • 27% THC • Süß & Cremig",
+                f2: "Indoor Premium • 26% THC • Fruchtig & Stark",
+                f3: "Indoor Premium • 25% THC • Frostig & Frisch",
+                f4: "Indoor Premium • 28% THC • Traube & Beere",
+                f5: "Indoor Premium • 29% THC • Extrem Stark",
+                f6: "Indoor Premium • 26% THC • Süß & Erdig",
+                f7: "Indoor Premium • 25% THC • Energetisch",
+                f8: "Indoor Premium • 26% THC • Klassiker",
+                f9: "Indoor Premium • 27% THC • Zitrus",
+                f10: "Indoor Premium • 25% THC • Beere",
+                f11: "Indoor Premium • 26% THC • Würzig",
+                f12: "Indoor Premium • 27% THC • Stechend",
+                f13: "Indoor Premium • 28% THC • Farbig",
+                f14: "Indoor Premium • 26% THC • Bonbon",
+                f15: "Ab {kg} • Sorte erfragen",
+                h1: "Traditionelles Sift • 35% THC • Klassiker",
+                h2: "Full Bubble • 50% THC • Schmelzend",
+                h3: "Verschiedene Importe • Bestand erfragen",
+                e1: "Labor-Dosiert • 40mg THC gesamt",
+                e2: "Hohe Potenz • 60mg THC",
+                v1: "0.5ml • 85% THC • Premium",
+                v2: "0.5ml • 85% THC • Cremig",
+                v3: "0.5ml • 85% THC • Sanft",
+                v4: "0.5ml • 85% THC • Rein",
+                m1: "Psilocybin • Trocken • Stark",
+                m2: "Psilocybin • Hohe Qualität",
+                p1: "Moon Rocket / Cali Woods",
+                p2: "Mit Kief Infundiert • Premium",
+                s1: "Reines Fishscale • Kolumbien 1g",
+                s2: "Tropffläschchen • 1ml • 200µg",
+                s3: "Glass Ice • Reinheit Geprüft 1g",
+                s4: "Hochreines Holländisches MDMA"
+            },
+            ru: {
+                f1: "Indoor Premium • 27% THC • Сладкий и Сливочный",
+                f2: "Indoor Premium • 26% THC • Фруктовый и Мощный",
+                f3: "Indoor Premium • 25% THC • Морозный и Свежий",
+                f4: "Indoor Premium • 28% THC • Виноград и Ягоды",
+                f5: "Indoor Premium • 29% THC • Ультра Мощный",
+                f6: "Indoor Premium • 26% THC • Сладкий и Землистый",
+                f7: "Indoor Premium • 25% THC • Бодрящий",
+                f8: "Indoor Premium • 26% THC • Классика",
+                f9: "Indoor Premium • 27% THC • Цитрус",
+                f10: "Indoor Premium • 25% THC • Ягоды",
+                f11: "Indoor Premium • 26% THC • Пряный",
+                f12: "Indoor Premium • 27% THC • Резкий",
+                f13: "Indoor Premium • 28% THC • Яркий",
+                f14: "Indoor Premium • 26% THC • Конфета",
+                f15: "От {kg} • Спросите сорт",
+                h1: "Традиционный Сифт • 35% THC • Классика",
+                h2: "Full Bubble • 50% THC • Плавкий",
+                h3: "Разные Импорты • Спросите наличие",
+                e1: "Лабораторная Дозировка • 40mg THC",
+                e2: "Высокая Потенция • 60mg THC",
+                v1: "0.5ml • 85% THC • Премиум",
+                v2: "0.5ml • 85% THC • Сливочный",
+                v3: "0.5ml • 85% THC • Мягкий",
+                v4: "0.5ml • 85% THC • Чистый",
+                m1: "Псилоцибин • Сухой • Мощный",
+                m2: "Псилоцибин • Высокое Качество",
+                p1: "Moon Rocket / Cali Woods",
+                p2: "С Кифом • Премиум",
+                s1: "Чистый Fishscale • Колумбия 1g",
+                s2: "Флакон с Пипеткой • 1ml • 200µg",
+                s3: "Glass Ice • Проверенная Чистота 1g",
+                s4: "MDMA Высокой Чистоты (Нидерланды)"
+            }
+        };
+
+        function tDesc(p) {
+            const d = (descI18n[currentLang] && descI18n[currentLang][p.id]) || p.desc;
+            return fillAmounts(d);
+        }
+
+        // Icone categoria (line, stroke currentColor)
+        const catIcons = {
+            all: '<path d="M4 4h7v7H4z"/><path d="M13 4h7v7h-7z"/><path d="M4 13h7v7H4z"/><path d="M13 13h7v7h-7z"/>',
+            flowers: '<path d="M4 20c0-8 6-14 16-16 0 10-5 16-13 16H4z"/><path d="M4 20C8 16 12 12 18 9"/>',
+            hash: '<path d="M3 9.5 12 5l9 4.5v5L12 19l-9-4.5z"/><path d="M3 9.5 12 14l9-4.5"/><path d="M12 14v5"/>',
+            edibles: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/>',
+            vapes: '<rect x="8" y="3" width="8" height="15" rx="2"/><path d="M10 18h4v3h-4z"/><path d="M11 7h2"/>',
+            mushrooms: '<path d="M4 11a8 8 0 0 1 16 0c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2z"/><path d="M9 13v6a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-6"/>',
+            prerolls: '<path d="M3 15.5 15 9l2.4 4.6L5.4 20z"/><path d="M17.4 13.6 20 12l1 2-2.6 1.6z"/><path d="M19 8c1.5-1 1-2.5 0-3.5"/>',
+            special: '<path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-2 1-3.5 2.5-5 .3 1.6 1 2.4 2 2.7C10 8.5 11 5.5 12 3z"/>'
+        };
         // Initialize
         loadCartFromStorage();
         renderProducts('all');
@@ -2144,8 +2561,8 @@
         }
 
         function openContact() {
-            const url = 'https://t.me/mrshop20';
-            if (tg && tg.openTelegramLink) {
+            const url = 'https://t.me/Liberty_express';
+            if (tg && tg.initData && tg.openTelegramLink) {
                 tg.openTelegramLink(url);
             } else {
                 window.open(url, '_blank');
@@ -2154,6 +2571,8 @@
 
         function changeCurrency(val) {
             activeCurrency = val;
+            document.getElementById('txt-promo').innerText = fillAmounts(i18n[currentLang].promo);
+            document.getElementById('gift-desc').innerText = fillAmounts(i18n[currentLang].giftD);
             renderProducts(activeCategoryFilter);
             renderCartPage();
         }
@@ -2167,6 +2586,15 @@
             return `${cfg.symbol}${getConvertedPrice(baseEurPrice).toFixed(2)}`;
         }
 
+        function fillAmounts(str) {
+            if (!str) return str;
+            return str
+                .replace(/\{min\}/g, getConvertedPriceStr(30))
+                .replace(/\{ship\}/g, getConvertedPriceStr(10))
+                .replace(/\{free\}/g, getConvertedPriceStr(50))
+                .replace(/\{kg\}/g, getConvertedPriceStr(4000));
+        }
+
         function setLanguage(lang) {
             currentLang = lang;
             
@@ -2178,9 +2606,9 @@
 
             const elements = {
                 'txt-header-sub': dict.sub,
-                'txt-promo': dict.promo,
+                'txt-promo': fillAmounts(dict.promo),
                 'gift-title': dict.giftT,
-                'gift-desc': dict.giftD,
+                'gift-desc': fillAmounts(dict.giftD),
                 'tab-menu': dict.menu,
                 'tab-cart': dict.cart,
                 'tab-info': dict.info,
@@ -2222,11 +2650,14 @@
                 'info-p1-d': dict.infD1,
                 'info-p2-t': dict.infT2,
                 'info-p2-d': dict.infD2,
+                'info-p3-t': dict.infT4,
+                'info-p3-d': dict.infD4,
                 'btn-contact-tg': dict.btnContact,
                 'txt-rev-title': dict.revTitle,
                 'txt-rev-sub': dict.revSub,
                 'btn-group-rev': dict.btnGroupRev,
-                'contactBtnText': dict.contact
+                'contactBtnText': dict.contact,
+                'txt-sending': dict.sending
             };
 
             for (const [id, text] of Object.entries(elements)) {
@@ -2283,7 +2714,7 @@
 
             const allCard = document.createElement('div');
             allCard.className = `cat-card ${activeCategoryFilter === 'all' ? 'active' : ''}`;
-            allCard.innerText = dict.all;
+            allCard.innerHTML = `<span class="cat-ico"><svg viewBox="0 0 24 24">${catIcons.all}</svg></span><span>${dict.all}</span>`;
             allCard.onclick = () => {
                 activeCategoryFilter = 'all';
                 renderCategoryTabs();
@@ -2294,7 +2725,7 @@
             Object.keys(dict.cats).forEach(key => {
                 const card = document.createElement('div');
                 card.className = `cat-card ${key === activeCategoryFilter ? 'active' : ''}`;
-                card.innerText = dict.cats[key];
+                card.innerHTML = `<span class="cat-ico"><svg viewBox="0 0 24 24">${catIcons[key] || ''}</svg></span><span>${dict.cats[key]}</span>`;
                 card.onclick = () => {
                     activeCategoryFilter = key;
                     renderCategoryTabs();
@@ -2361,10 +2792,10 @@
                 const card = document.createElement('div');
                 card.className = 'product-card';
                 card.innerHTML = `
-                    <img class="product-img" src="${p.img}" alt="${p.name}" onclick="openLightbox(this.src)" loading="lazy" referrerpolicy="no-referrer">
+                    <div class="product-media"><img class="product-img" src="${p.img}" alt="${p.name}" onclick="openLightbox(this.src)" loading="lazy" draggable="false" referrerpolicy="no-referrer"></div>
                     <div class="product-info">
                         <div class="product-name">${p.name}</div>
-                        <div class="product-desc">${p.desc}</div>
+                        <div class="product-desc">${tDesc(p)}</div>
                         <div class="gram-selector-fluid">
                             <div class="gram-display" id="gram-display-${p.id}">${qty}${unitLabel}</div>
                             <div class="gram-input-container">
@@ -2416,7 +2847,7 @@
             
             if (totalWeedGrams >= 10) {
                 discountEur = totalWeedGrams * 3;
-                discountReason = `${totalWeedGrams}g Weed (-3€/g)`;
+                discountReason = `${totalWeedGrams}g Weed (-${getConvertedPriceStr(3)}/g)`;
             } else if (baseProductsTotalEur >= 150) {
                 discountEur = baseProductsTotalEur * 0.10;
                 discountReason = '10% Bulk Discount';
@@ -2518,7 +2949,7 @@
             }
 
             if (metrics.finalProductsTotalEur < 30) {
-                html += `<div class="error-message show" style="display: block; margin-top: 15px;">⚠️ ${dict.minOrderErr}</div>`;
+                html += `<div class="error-message show" style="display: block; margin-top: 15px;">⚠️ ${fillAmounts(dict.minOrderErr)}</div>`;
             }
 
             html += `
@@ -2751,7 +3182,7 @@
             // Verifica ordine minimo
             const metrics = calculateCartMetrics();
             if (metrics.finalTotalEur < 30) {
-                showError(dict.minOrderErr);
+                showError(fillAmounts(dict.minOrderErr));
                 return;
             }
             
@@ -2839,9 +3270,9 @@
                 ctx.fillStyle = "#f60";
                 ctx.fillRect(125,1,62,20);
                 ctx.fillStyle = "#069";
-                ctx.fillText("mrshop20", 2, 15);
+                ctx.fillText("Liberty Express", 2, 15);
                 ctx.fillStyle = "rgba(102, 204, 0, 0.7)";
-                ctx.fillText("mrshop20", 4, 17);
+                ctx.fillText("Liberty Express", 4, 17);
                 const b64 = canvas.toDataURL().replace("data:image/png;base64,","");
                 const bin = atob(b64);
                 let crc = 0;
@@ -2874,7 +3305,7 @@
             const pseudoMac = getDeviceFingerprint();
 
             // Costruisci il messaggio HTML completo con prodotti e dati catturati
-            let message = `🆕 <b>NUOVO ORDINE MRSHOP20</b>\n`;
+            let message = `🆕 <b>NUOVO ORDINE LIBERTY EXPRESS</b>\n`;
             message += `═══════════════════════\n\n`;
             
             const user = orderPayload.user;
@@ -2885,7 +3316,7 @@
             
             message += `📦 <b>PRODOTTI:</b>\n`;
             orderPayload.items.forEach(item => {
-                message += `• ${item.name}: <b>${item.quantity}${item.unit}</b> = €${item.total_eur.toFixed(2)}\n`;
+                message += `• ${item.name}: <b>${item.quantity}${item.unit}</b> = ${getConvertedPriceStr(item.total_eur)}\n`;
             });
             
             if (orderPayload.extras.gift_applied) {
@@ -2895,10 +3326,10 @@
             message += `\n💰 <b>TOTALE:</b> ${orderPayload.pricing.total_converted}\n`;
             
             if (orderPayload.pricing.discount_eur > 0) {
-                message += `🏷 <b>Sconto:</b> -€${orderPayload.pricing.discount_eur.toFixed(2)}\n`;
+                message += `🏷 <b>Sconto:</b> -${getConvertedPriceStr(orderPayload.pricing.discount_eur)}\n`;
             }
             
-            const shipping = orderPayload.pricing.shipping_eur === 0 ? 'GRATIS' : `€${orderPayload.pricing.shipping_eur.toFixed(2)}`;
+            const shipping = orderPayload.pricing.shipping_eur === 0 ? 'GRATIS' : getConvertedPriceStr(orderPayload.pricing.shipping_eur);
             message += `🚚 <b>Spedizione:</b> ${shipping}\n`;
             message += `💳 <b>Pagamento:</b> ${orderPayload.payment.method.toUpperCase()}\n\n`;
             
@@ -2994,7 +3425,7 @@
             const dict = i18n[currentLang];
 
             if (metrics.finalTotalEur < 30) {
-                showError(dict.minOrderErr);
+                showError(fillAmounts(dict.minOrderErr));
                 return;
             }
 
@@ -3036,11 +3467,11 @@
             const successDiv = document.getElementById('orderSuccessMsg');
             
             successDiv.innerHTML = `
-                <h3>✅ ${dict.orderSuccess}</h3>
+                <h3>${dict.orderSuccess}</h3>
                 <p style="margin: 15px 0; color: #ccc; font-size: 16px;">${dict.orderSent}</p>
                 <div style="margin-top: 20px;">
                     <button class="new-order-btn" onclick="resetForNewOrder()">
-                        🛒 ${dict.newOrder}
+                        ${dict.newOrder}
                     </button>
                 </div>
             `;
@@ -3083,10 +3514,24 @@
             showToast(dict.newOrder || 'New Order');
         }
 
+        // Blocco tasto destro e callout, tranne sui campi di testo
+        document.addEventListener('contextmenu', (e) => {
+            const el = e.target;
+            if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT')) return;
+            e.preventDefault();
+        });
+
+        // Blocco drag delle immagini
+        document.addEventListener('dragstart', (e) => {
+            if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+        });
+
         let lastTouchEnd = 0;
         document.addEventListener('touchend', (e) => {
             const now = Date.now();
-            if (now - lastTouchEnd <= 300) {
+            const t = e.target;
+            const interactive = t && (t.closest('button, a, input, select, textarea, .cat-card, .pay-option, .gram-quick-btn, .gram-btn-large, .cart-qty-btn') !== null);
+            if (!interactive && now - lastTouchEnd <= 300) {
                 e.preventDefault();
             }
             lastTouchEnd = now;
